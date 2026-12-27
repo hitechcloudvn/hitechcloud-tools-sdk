@@ -16,7 +16,7 @@ Official multi-language SDK for HiTechCloud Tools API — **455 endpoints** acro
 | Python | ✅ Full | `pip install hitechcloud-tools-sdk` |
 | Node.js | ✅ Full | `npm install hitechcloud-tools-sdk` |
 | PHP | ✅ Full | `composer require hitechcloud/tools-sdk` |
-| Go | ✅ Full | `go get github.com/hitechcloudvn/hitechcloud-tools-sdk` |
+| Go | ✅ Full | `go get github.com/hitechcloudvn/hitechcloud-tools-sdk/sdk/go` |
 | Ruby | ✅ Full | `gem install hitechcloud_tools` |
 | Java | ✅ Full | Maven: `vn.hitechcloud:hitechcloud-tools-sdk` |
 | C# | ✅ Full | NuGet: `HiTechCloud.Tools` |

@@ -16,7 +16,7 @@ SDK đa ngôn ngữ chính thức cho HiTechCloud Tools API — **455 endpoint**
 | Python | ✅ Đầy đủ | `pip install hitechcloud-tools-sdk` |
 | Node.js | ✅ Đầy đủ | `npm install hitechcloud-tools-sdk` |
 | PHP | ✅ Đầy đủ | `composer require hitechcloud/tools-sdk` |
-| Go | ✅ Đầy đủ | `go get github.com/hitechcloudvn/hitechcloud-tools-sdk` |
+| Go | ✅ Đầy đủ | `go get github.com/hitechcloudvn/hitechcloud-tools-sdk/sdk/go` |
 | Ruby | ✅ Đầy đủ | `gem install hitechcloud_tools` |
 | Java | ✅ Đầy đủ | Maven: `vn.hitechcloud:hitechcloud-tools-sdk` |
 | C# | ✅ Đầy đủ | NuGet: `HiTechCloud.Tools` |

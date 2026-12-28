@@ -1,4 +1,4 @@
-# Hướng dẫn SDK PHP
+# Hướng dẫn PHP
 
 > [English](php.md) | **Tiếng Việt**
 
@@ -6,42 +6,32 @@
 
 ## Cài đặt
 
-```bash
-composer require hitechcloud/tools-sdk
-```
+tải mã nguồn [bản phát hành](https://github.com/hitechcloudvn/hitechcloud-tools-sdk/releases/tag/v2.0.0), rồi `composer config repositories.hitechcloud-tools path ./hitechcloud-tools-sdk-2.0.0/sdk/php && composer require "hitechcloud/tools-sdk:*@dev"`
 
-## Khởi tạo
+## Sử dụng
 
 ```php
 <?php
-use HiTechCloudTools\HiTechCloudTools;
+/**
+ * Basic usage example for HiTechCloud Tools PHP SDK / Ví dụ sử dụng cơ bản với HiTechCloud Tools PHP SDK
+ *
+ * Set your API key: / Đặt API key của bạn:
+ *   export HITECHCLOUD_TOOLS_API_KEY=your-api-key
+ */
+require __DIR__ . '/vendor/autoload.php';
 
-$client = new HiTechCloudTools('your-api-key');
+use HiTechCloud\Tools\HiTechCloudTools;
+
+$client = new HiTechCloudTools(apiKey: getenv('HITECHCLOUD_TOOLS_API_KEY'));
+
+// GeoIP lookup: GET /api/geoip/lookup/{ip} / Tra cứu GeoIP
+print_r($client->mang_and_ha_tang->geoipLookupByIp('8.8.8.8'));
+
+// Domain WHOIS: GET /api/domain/whois/{domain} / WHOIS tên miền
+print_r($client->ten_mien_and_ssl->domainWhoisByDomain('hitechcloud.vn'));
+
+// Bank exchange rates: GET /api/fx/rates / Tỷ giá ngân hàng
+print_r($client->tai_chinh_and_ty_gia->fxRates());
 ```
 
-## Sử dụng cơ bản
-
-```php
-// GeoIP lookup
-$result = client->mangAndHaTang()->geoipLookup(['ip' => '8.8.8.8']);
-print_r($result);
-
-// Domain WHOIS
-$whois = client->tenMienAndSsl()->domainWhois(['domain' => 'example.com']);
-print_r($whois);
-
-// Exchange rates
-$rates = client->taiChinhAndTyGia()->exchangeRates(['base' => 'USD']);
-print_r($rates);
-```
-
-## Biến môi trường
-
-| Biến | Mô tả |
-|----------|-------------|
-| `HITECHCLOUD_TOOLS_API_KEY` | API key Tools của bạn |
-| `HITECHCLOUD_TOOLS_BASE_URL` | Base URL tùy chỉnh |
-
-## Thêm ví dụ
-
-Xem [`examples/php/`](../../examples/php/) để có ví dụ đầy đủ.
+Tham số đường dẫn là đối số theo thứ tự; tham số truy vấn (GET) hoặc thân yêu cầu (POST) đặt cuối. Toàn bộ phương thức: [api-reference.vi.md](../api-reference.vi.md).

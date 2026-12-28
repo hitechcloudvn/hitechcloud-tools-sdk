@@ -6,44 +6,7 @@
 
 ## Installation
 
-### Python
-```bash
-pip install hitechcloud-tools
-```
-
-### Node.js
-```bash
-npm install @hitechcloud/tools-sdk
-```
-
-### PHP
-```bash
-composer require hitechcloud/tools-sdk
-```
-
-### Go
-```bash
-go get github.com/hitechcloudvn/hitechcloud-tools-sdk/sdk/go
-```
-
-### Ruby
-```bash
-gem install hitechcloud_tools
-```
-
-### Java
-```xml
-<dependency>
-    <groupId>vn.hitechcloud</groupId>
-    <artifactId>tools-sdk</artifactId>
-    <version>1.0.0</version>
-</dependency>
-```
-
-### C#
-```bash
-dotnet add package HiTechCloud.Tools.SDK
-```
+Packages are not on the public registries yet; install from the GitHub Release or git tag as shown in the [README](../README.md#install) and the [language guides](guides/).
 
 ## Authentication
 

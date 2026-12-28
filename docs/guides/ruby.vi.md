@@ -1,4 +1,4 @@
-# Hướng dẫn SDK Ruby
+# Hướng dẫn Ruby
 
 > [English](ruby.md) | **Tiếng Việt**
 
@@ -6,41 +6,30 @@
 
 ## Cài đặt
 
-```bash
-gem install hitechcloud_tools
-```
+Gemfile: `gem "hitechcloud_tools", git: "https://github.com/hitechcloudvn/hitechcloud-tools-sdk", tag: "v2.0.0", glob: "sdk/ruby/*.gemspec"`
 
-## Khởi tạo
+## Sử dụng
 
 ```ruby
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Basic usage example for HiTechCloud Tools Ruby SDK / Ví dụ sử dụng cơ bản với HiTechCloud Tools Ruby SDK
+#
+# Set your API key: / Đặt API key của bạn:
+#   export HITECHCLOUD_TOOLS_API_KEY=your-api-key
 require 'hitechcloud_tools'
 
-client = HiTechCloudTools::Client.new(api_key: 'your-api-key')
+client = HiTechCloudTools::Client.new(api_key: ENV.fetch('HITECHCLOUD_TOOLS_API_KEY'))
+
+# GeoIP lookup: GET /api/geoip/lookup/{ip} / Tra cứu GeoIP
+puts client.mang_and_ha_tang.geoip_lookup_by_ip('8.8.8.8')
+
+# Domain WHOIS: GET /api/domain/whois/{domain} / WHOIS tên miền
+puts client.ten_mien_and_ssl.domain_whois_by_domain('hitechcloud.vn')
+
+# Bank exchange rates: GET /api/fx/rates / Tỷ giá ngân hàng
+puts client.tai_chinh_and_ty_gia.fx_rates
 ```
 
-## Sử dụng cơ bản
-
-```ruby
-# GeoIP lookup
-result = client.mang_and_ha_tang.geoip_lookup(ip: "8.8.8.8")
-puts result
-
-# Domain WHOIS
-whois = client.ten_mien_and_ssl.domain_whois(domain: "example.com")
-puts whois
-
-# Exchange rates
-rates = client.tai_chinh_and_ty_gia.exchange_rates(base: "USD")
-puts rates
-```
-
-## Biến môi trường
-
-| Biến | Mô tả |
-|----------|-------------|
-| `HITECHCLOUD_TOOLS_API_KEY` | API key Tools của bạn |
-| `HITECHCLOUD_TOOLS_BASE_URL` | Base URL tùy chỉnh |
-
-## Thêm ví dụ
-
-Xem [`examples/ruby/`](../../examples/ruby/) để có ví dụ đầy đủ.
+Tham số đường dẫn là đối số theo thứ tự; tham số truy vấn (GET) hoặc thân yêu cầu (POST) đặt cuối. Toàn bộ phương thức: [api-reference.vi.md](../api-reference.vi.md).

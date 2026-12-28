@@ -26,7 +26,7 @@ class HTTPClient:
         self.session = requests.Session()
         self.session.headers.update({
             "Accept": "application/json",
-            "User-Agent": "HiTechCloud-Tools-Python-SDK/1.0.0",
+            "User-Agent": "HiTechCloud-Tools-Python-SDK/2.0.0",
         })
         if api_key:
             self.set_api_key(api_key)

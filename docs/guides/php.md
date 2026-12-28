@@ -1,47 +1,37 @@
-# Php SDK Guide
+# PHP guide
 
 > **English** | [Tiếng Việt](php.vi.md)
 
 ---
 
-## Installation
+## Install
 
-```bash
-composer require hitechcloud/tools-sdk
-```
+download the [release](https://github.com/hitechcloudvn/hitechcloud-tools-sdk/releases/tag/v2.0.0) source, then `composer config repositories.hitechcloud-tools path ./hitechcloud-tools-sdk-2.0.0/sdk/php && composer require "hitechcloud/tools-sdk:*@dev"`
 
-## Initialization
+## Usage
 
 ```php
 <?php
-use HiTechCloudTools\HiTechCloudTools;
+/**
+ * Basic usage example for HiTechCloud Tools PHP SDK / Ví dụ sử dụng cơ bản với HiTechCloud Tools PHP SDK
+ *
+ * Set your API key: / Đặt API key của bạn:
+ *   export HITECHCLOUD_TOOLS_API_KEY=your-api-key
+ */
+require __DIR__ . '/vendor/autoload.php';
 
-$client = new HiTechCloudTools('your-api-key');
+use HiTechCloud\Tools\HiTechCloudTools;
+
+$client = new HiTechCloudTools(apiKey: getenv('HITECHCLOUD_TOOLS_API_KEY'));
+
+// GeoIP lookup: GET /api/geoip/lookup/{ip} / Tra cứu GeoIP
+print_r($client->mang_and_ha_tang->geoipLookupByIp('8.8.8.8'));
+
+// Domain WHOIS: GET /api/domain/whois/{domain} / WHOIS tên miền
+print_r($client->ten_mien_and_ssl->domainWhoisByDomain('hitechcloud.vn'));
+
+// Bank exchange rates: GET /api/fx/rates / Tỷ giá ngân hàng
+print_r($client->tai_chinh_and_ty_gia->fxRates());
 ```
 
-## Basic Usage
-
-```php
-// GeoIP lookup
-$result = client->mangAndHaTang()->geoipLookup(['ip' => '8.8.8.8']);
-print_r($result);
-
-// Domain WHOIS
-$whois = client->tenMienAndSsl()->domainWhois(['domain' => 'example.com']);
-print_r($whois);
-
-// Exchange rates
-$rates = client->taiChinhAndTyGia()->exchangeRates(['base' => 'USD']);
-print_r($rates);
-```
-
-## Environment Variables
-
-| Variable | Description |
-|----------|-------------|
-| `HITECHCLOUD_TOOLS_API_KEY` | Your Tools API key |
-| `HITECHCLOUD_TOOLS_BASE_URL` | Custom base URL |
-
-## More Examples
-
-See [`examples/php/`](../../examples/php/) for complete examples.
+Path parameters are positional arguments; query (GET) or body (POST) parameters go last. Every method: [api-reference.md](../api-reference.md).

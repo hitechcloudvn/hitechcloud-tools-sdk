@@ -21,7 +21,7 @@ from hitechcloud_tools import HiTechCloudTools
 client = HiTechCloudTools(api_key=os.environ['HITECHCLOUD_TOOLS_API_KEY'])
 
 # Single IP lookup
-result = client.mang_and_ha_tang.geoip_lookup(ip="8.8.8.8")
+result = client.mang_and_ha_tang.geoip_lookup_by_ip("8.8.8.8")
 print(f"Country: {result['country']}, City: {result['city']}")
 
 # Batch lookup

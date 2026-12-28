@@ -1,4 +1,4 @@
-# Hướng dẫn SDK Java
+# Hướng dẫn Java
 
 > [English](java.md) | **Tiếng Việt**
 
@@ -6,41 +6,30 @@
 
 ## Cài đặt
 
-```java
-<dependency>
-    <groupId>vn.hitechcloud</groupId>
-    <artifactId>tools-sdk</artifactId>
-    <version>1.0.0</version>
-</dependency>
-```
+GitHub Packages `vn.hitechcloud:hitechcloud-tools-sdk:2.0.0` (cần token GitHub), hoặc `mvn install` trong `sdk/java` của mã nguồn bản phát hành
 
-## Khởi tạo
+## Sử dụng
 
 ```java
-import vn.hitechcloud.tools.HiTechCloudTools;
+/*
+ * Basic usage example for HiTechCloud Tools Java SDK / Ví dụ sử dụng cơ bản với HiTechCloud Tools Java SDK
+ *
+ * Set your API key: / Đặt API key của bạn:
+ *   export HITECHCLOUD_TOOLS_API_KEY=your-api-key
+ */
+import vn.hitechcloud.tools.HiTechCloudToolsClient;
 
-HiTechCloudTools client = new HiTechCloudTools("your-api-key");
+public class BasicUsage {
+    public static void main(String[] args) throws Exception {
+        HiTechCloudToolsClient client = new HiTechCloudToolsClient(System.getenv("HITECHCLOUD_TOOLS_API_KEY"));
+
+        // GeoIP lookup: GET /api/geoip/lookup/{ip} / Tra cứu GeoIP
+        System.out.println(client.mangAndHaTang.geoipLookupByIp("8.8.8.8", null));
+
+        // Domain WHOIS: GET /api/domain/whois/{domain} / WHOIS tên miền
+        System.out.println(client.tenMienAndSsl.domainWhoisByDomain("hitechcloud.vn", null));
+    }
+}
 ```
 
-## Sử dụng cơ bản
-
-```java
-// GeoIP lookup
-var result = client.mangAndHaTang().geoipLookup("8.8.8.8");
-System.out.println(result);
-
-// Domain WHOIS
-var whois = client.tenMienAndSsl().domainWhois("example.com");
-System.out.println(whois);
-```
-
-## Biến môi trường
-
-| Biến | Mô tả |
-|----------|-------------|
-| `HITECHCLOUD_TOOLS_API_KEY` | API key Tools của bạn |
-| `HITECHCLOUD_TOOLS_BASE_URL` | Base URL tùy chỉnh |
-
-## Thêm ví dụ
-
-Xem [`examples/java/`](../../examples/java/) để có ví dụ đầy đủ.
+Tham số đường dẫn là đối số theo thứ tự; tham số truy vấn (GET) hoặc thân yêu cầu (POST) đặt cuối. Toàn bộ phương thức: [api-reference.vi.md](../api-reference.vi.md).

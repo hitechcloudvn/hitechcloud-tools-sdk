@@ -1,18 +1,13 @@
-#!/usr/bin/env csharp
-/**
- * Basic usage example for HiTechCloud Tools Csharp SDK / Ví dụ sử dụng cơ bản với HiTechCloud Tools Csharp SDK
- *
- * Set your API key: / Đặt API key của bạn:
- *   export HITECHCLOUD_TOOLS_API_KEY=your-api-key
- */
+// Basic usage example for HiTechCloud Tools C# SDK / Ví dụ sử dụng cơ bản với HiTechCloud Tools C# SDK
+//
+// Set your API key: / Đặt API key của bạn:
+//   export HITECHCLOUD_TOOLS_API_KEY=your-api-key
 using HiTechCloud.Tools;
 
-var client = new HiTechCloudToolsClient("your-api-key");
+var client = new HiTechCloudToolsClient(Environment.GetEnvironmentVariable("HITECHCLOUD_TOOLS_API_KEY")!);
 
-// GeoIP lookup / Tra cứu GeoIP
-var result = await client.MangAndHaTang.GeoipLookupAsync("8.8.8.8");
-Console.WriteLine(result);
+// GeoIP lookup: GET /api/geoip/lookup/{ip} / Tra cứu GeoIP
+Console.WriteLine(await client.MangAndHaTang.GeoipLookupByIp("8.8.8.8"));
 
-// Domain WHOIS / WHOIS tên miền
-var whois = await client.TenMienAndSsl.DomainWhoisAsync("example.com");
-Console.WriteLine(whois);
+// Domain WHOIS: GET /api/domain/whois/{domain} / WHOIS tên miền
+Console.WriteLine(await client.TenMienAndSsl.DomainWhoisByDomain("hitechcloud.vn"));

@@ -8,7 +8,7 @@ class HTTPClient {
     this.client = axios.create({
       baseURL: this.baseUrl,
       timeout,
-      headers: { 'Accept': 'application/json', 'User-Agent': 'HiTechCloud-Tools-Node-SDK/1.0.0' },
+      headers: { 'Accept': 'application/json', 'User-Agent': 'HiTechCloud-Tools-Node-SDK/2.0.0' },
     });
     if (apiKey) this.setApiKey(apiKey);
   }
@@ -44,4 +44,20 @@ class HTTPClient {
   close() {}
 }
 
-module.exports = { HTTPClient };
+/**
+ * Fill `{name}` segments of a route template (URL-encoded); an empty optional `{name?}` segment is dropped.
+ * @param {string} template
+ * @param {Record<string, string|number|undefined|null>} values
+ */
+function expandPath(template, values) {
+  return template.replace(/\/\{([^}?]+)(\??)\}/g, (_, name, optional) => {
+    const value = values[name];
+    if (value === undefined || value === null || String(value) === '') {
+      if (optional) return '';
+      throw new Error(`missing path parameter "${name}" for ${template}`);
+    }
+    return '/' + encodeURIComponent(String(value));
+  });
+}
+
+module.exports = { HTTPClient, expandPath };

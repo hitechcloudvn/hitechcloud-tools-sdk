@@ -19,7 +19,7 @@ const { DoanhNghiepAndThueResource } = require('./resources/doanh_nghiep_and_thu
 
 class HiTechCloudTools {
   /**
-   * HiTechCloud Tools API Client (455 endpoints)
+   * HiTechCloud Tools API Client (482 endpoints)
    * @param {Object} options
    * @param {string} options.baseUrl - API base URL
    * @param {string} options.apiKey - Your API key

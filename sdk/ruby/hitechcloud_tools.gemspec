@@ -1,8 +1,8 @@
 Gem::Specification.new do |s|
   s.name        = "hitechcloud_tools"
-  s.version     = "1.0.0"
+  s.version     = "2.0.0"
   s.summary     = "HiTechCloud Tools API SDK"
-  s.description = "Official Ruby SDK for HiTechCloud Tools API (455 endpoints)"
+  s.description = "Official Ruby SDK for HiTechCloud Tools API (482 endpoints)"
   s.authors     = ["HiTechCloud"]
   s.email       = "support@hitechcloud.vn"
   s.homepage    = "https://doc-api-tools.hitechcloud.vn"

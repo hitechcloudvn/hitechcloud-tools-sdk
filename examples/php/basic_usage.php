@@ -1,23 +1,21 @@
-#!/usr/bin/env php
+<?php
 /**
- * Basic usage example for HiTechCloud Tools Php SDK / Ví dụ sử dụng cơ bản với HiTechCloud Tools Php SDK
+ * Basic usage example for HiTechCloud Tools PHP SDK / Ví dụ sử dụng cơ bản với HiTechCloud Tools PHP SDK
  *
  * Set your API key: / Đặt API key của bạn:
  *   export HITECHCLOUD_TOOLS_API_KEY=your-api-key
  */
-<?php
-use HiTechCloudTools\HiTechCloudTools;
+require __DIR__ . '/vendor/autoload.php';
 
-$client = new HiTechCloudTools('your-api-key');
+use HiTechCloud\Tools\HiTechCloudTools;
 
-// GeoIP lookup / Tra cứu GeoIP
-$result = client->mangAndHaTang()->geoipLookup(['ip' => '8.8.8.8']);
-print_r($result);
+$client = new HiTechCloudTools(apiKey: getenv('HITECHCLOUD_TOOLS_API_KEY'));
 
-// Domain WHOIS / WHOIS tên miền
-$whois = client->tenMienAndSsl()->domainWhois(['domain' => 'example.com']);
-print_r($whois);
+// GeoIP lookup: GET /api/geoip/lookup/{ip} / Tra cứu GeoIP
+print_r($client->mang_and_ha_tang->geoipLookupByIp('8.8.8.8'));
 
-// Exchange rates / Tỷ giá
-$rates = client->taiChinhAndTyGia()->exchangeRates(['base' => 'USD']);
-print_r($rates);
+// Domain WHOIS: GET /api/domain/whois/{domain} / WHOIS tên miền
+print_r($client->ten_mien_and_ssl->domainWhoisByDomain('hitechcloud.vn'));
+
+// Bank exchange rates: GET /api/fx/rates / Tỷ giá ngân hàng
+print_r($client->tai_chinh_and_ty_gia->fxRates());

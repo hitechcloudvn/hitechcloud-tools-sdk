@@ -1,4 +1,4 @@
-# Hướng dẫn SDK C#
+# Hướng dẫn C#
 
 > [English](csharp.md) | **Tiếng Việt**
 
@@ -6,37 +6,24 @@
 
 ## Cài đặt
 
-```csharp
-dotnet add package HiTechCloud.Tools.SDK
-```
+GitHub Packages NuGet `HiTechCloud.Tools` 2.0.0 (cần token GitHub), hoặc tham chiếu dự án `sdk/csharp/HiTechCloud.Tools`
 
-## Khởi tạo
+## Sử dụng
 
 ```csharp
+// Basic usage example for HiTechCloud Tools C# SDK / Ví dụ sử dụng cơ bản với HiTechCloud Tools C# SDK
+//
+// Set your API key: / Đặt API key của bạn:
+//   export HITECHCLOUD_TOOLS_API_KEY=your-api-key
 using HiTechCloud.Tools;
 
-var client = new HiTechCloudToolsClient("your-api-key");
+var client = new HiTechCloudToolsClient(Environment.GetEnvironmentVariable("HITECHCLOUD_TOOLS_API_KEY")!);
+
+// GeoIP lookup: GET /api/geoip/lookup/{ip} / Tra cứu GeoIP
+Console.WriteLine(await client.MangAndHaTang.GeoipLookupByIp("8.8.8.8"));
+
+// Domain WHOIS: GET /api/domain/whois/{domain} / WHOIS tên miền
+Console.WriteLine(await client.TenMienAndSsl.DomainWhoisByDomain("hitechcloud.vn"));
 ```
 
-## Sử dụng cơ bản
-
-```csharp
-// GeoIP lookup
-var result = await client.MangAndHaTang.GeoipLookupAsync("8.8.8.8");
-Console.WriteLine(result);
-
-// Domain WHOIS
-var whois = await client.TenMienAndSsl.DomainWhoisAsync("example.com");
-Console.WriteLine(whois);
-```
-
-## Biến môi trường
-
-| Biến | Mô tả |
-|----------|-------------|
-| `HITECHCLOUD_TOOLS_API_KEY` | API key Tools của bạn |
-| `HITECHCLOUD_TOOLS_BASE_URL` | Base URL tùy chỉnh |
-
-## Thêm ví dụ
-
-Xem [`examples/csharp/`](../../examples/csharp/) để có ví dụ đầy đủ.
+Tham số đường dẫn là đối số theo thứ tự; tham số truy vấn (GET) hoặc thân yêu cầu (POST) đặt cuối. Toàn bộ phương thức: [api-reference.vi.md](../api-reference.vi.md).

@@ -21,27 +21,33 @@ jobs:
         with:
           generate_release_notes: true
 
-  publish-github-packages:
+  # npm/PyPI/Maven/NuGet/RubyGems publishing is done by publish-packages.yml (idempotent);
+  # this job attaches installable archives to the GitHub Release.
+  assets:
     needs: release
     runs-on: ubuntu-latest
     permissions:
-      contents: read
-      packages: write
+      contents: write
     steps:
       - uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '20'
-          registry-url: 'https://npm.pkg.github.com'
-          scope: '@hitechcloudvn'
-
-      - name: Publish npm to GitHub Packages
-        working-directory: sdk/nodejs
-        run: npm publish
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build archives
+        run: |
+          mkdir -p dist
+          (cd sdk/nodejs && npm pack --pack-destination ../../dist)
+          python -m pip install --quiet build
+          python -m build sdk/python --outdir dist
+          cp openapi.json dist/hitechcloud-tools-openapi.json
+          ls -l dist
+      - name: Upload to the release
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${GITHUB_REF_NAME}" dist/* --clobber
 
   container-image:
     needs: release

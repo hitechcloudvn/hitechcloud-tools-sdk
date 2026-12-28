@@ -4,16 +4,13 @@
 
 ---
 
-## Scripts
-
-- `validate_spec.py` — Validate the OpenAPI specification
-- `check_endpoints.py` — Verify all endpoints are implemented
-- `run_tests.sh` — Run tests for all language SDKs
-
-## Usage
+| Script | Purpose |
+|---|---|
+| `fetch_routes.py` | Refresh `routes.json` from `GET https://api-tools.hitechcloud.vn/api/v1/portal/docs` (one request); `--check` compares only |
+| `generate.py` | Write `openapi.json`, `docs/api-reference*.md` and the Python, Node.js, PHP, Go, Ruby, Java and C# resources from `routes.json` |
+| `probe_routes.py` | Probe a few GET routes without a key (401 = exists, 404 = wrong); 1.5 s between requests, stops at 429 |
 
 ```bash
-python3 tools/validate_spec.py
-python3 tools/check_endpoints.py
-bash tools/run_tests.sh
+python3 tools/fetch_routes.py && python3 tools/generate.py
+python3 tools/probe_routes.py --sample 12
 ```

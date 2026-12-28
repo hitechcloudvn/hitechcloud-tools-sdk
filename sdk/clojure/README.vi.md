@@ -4,6 +4,8 @@
 
 ---
 
+> **Không còn bảo trì, đường dẫn sai.** Đường dẫn endpoint trong bản mẫu này sinh từ tên (ví dụ `/api/banks/2` thay vì `/api/banks/{code}`) và phần lớn trả 404. Hãy dùng SDK Python, Node.js, PHP, Go, Ruby, Java hoặc C#, hoặc gọi HTTP API theo [`openapi.json`](../../openapi.json).
+
 > **Trạng thái:** Đã lên kế hoạch — hoan nghênh đóng góp!
 
 ## Bắt đầu nhanh

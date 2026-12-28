@@ -4,22 +4,20 @@
 Set your API key: / Đặt API key của bạn:
     export HITECHCLOUD_TOOLS_API_KEY=your-api-key
 """
+import os
+
 from hitechcloud_tools import HiTechCloudTools
 
-client = HiTechCloudTools(api_key="your-api-key")
+client = HiTechCloudTools(api_key=os.environ["HITECHCLOUD_TOOLS_API_KEY"])
 
-# GeoIP lookup / Tra cứu GeoIP
-result = client.mang_and_ha_tang.geoip_lookup(ip="8.8.8.8")
-print(result)
+# GeoIP lookup: GET /api/geoip/lookup/{ip} / Tra cứu GeoIP
+print(client.mang_and_ha_tang.geoip_lookup_by_ip("8.8.8.8"))
 
-# Domain WHOIS / WHOIS tên miền
-whois = client.ten_mien_and_ssl.domain_whois(domain="example.com")
-print(whois)
+# Domain WHOIS: GET /api/domain/whois/{domain} / WHOIS tên miền
+print(client.ten_mien_and_ssl.domain_whois_by_domain("hitechcloud.vn"))
 
-# Exchange rates / Tỷ giá
-rates = client.tai_chinh_and_ty_gia.exchange_rates(base="USD")
-print(rates)
+# Bank exchange rates: GET /api/fx/rates / Tỷ giá ngân hàng
+print(client.tai_chinh_and_ty_gia.fx_rates())
 
-# Vietnamese provinces / Danh sách tỉnh thành Việt Nam
-provinces = client.du_lieu_viet_nam.provinces()
-print(provinces)
+# Vietnamese provinces: GET /api/vn/provinces / Danh sách tỉnh thành
+print(client.du_lieu_viet_nam.vn_provinces())

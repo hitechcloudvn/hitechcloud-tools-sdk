@@ -1,46 +1,39 @@
-# Nodejs SDK Guide
+# Node.js guide
 
 > **English** | [Tiếng Việt](nodejs.vi.md)
 
 ---
 
-## Installation
+## Install
 
-```bash
-npm install @hitechcloud/tools-sdk
+`npm install https://github.com/hitechcloudvn/hitechcloud-tools-sdk/releases/download/v2.0.0/hitechcloudvn-hitechcloud-tools-sdk-2.0.0.tgz`
+
+## Usage
+
+```javascript
+#!/usr/bin/env node
+/**
+ * Basic usage example for HiTechCloud Tools Node.js SDK / Ví dụ sử dụng cơ bản với HiTechCloud Tools Node.js SDK
+ *
+ * Set your API key: / Đặt API key của bạn:
+ *   export HITECHCLOUD_TOOLS_API_KEY=your-api-key
+ */
+const { HiTechCloudTools } = require('@hitechcloudvn/hitechcloud-tools-sdk');
+
+async function main() {
+  const client = new HiTechCloudTools({ apiKey: process.env.HITECHCLOUD_TOOLS_API_KEY });
+
+  // GeoIP lookup: GET /api/geoip/lookup/{ip} / Tra cứu GeoIP
+  console.log(await client.mang_and_ha_tang.geoipLookupByIp('8.8.8.8'));
+
+  // Domain WHOIS: GET /api/domain/whois/{domain} / WHOIS tên miền
+  console.log(await client.ten_mien_and_ssl.domainWhoisByDomain('hitechcloud.vn'));
+
+  // Bank exchange rates: GET /api/fx/rates / Tỷ giá ngân hàng
+  console.log(await client.tai_chinh_and_ty_gia.fxRates());
+}
+
+main().catch((err) => { console.error(err); process.exit(1); });
 ```
 
-## Initialization
-
-```nodejs
-const HiTechCloudTools = require('@hitechcloud/tools-sdk');
-
-const client = new HiTechCloudTools({ apiKey: 'your-api-key' });
-```
-
-## Basic Usage
-
-```nodejs
-// GeoIP lookup
-const result = await client.mangAndHaTang.geoipLookup({ ip: '8.8.8.8' });
-console.log(result);
-
-// Domain WHOIS
-const whois = await client.tenMienAndSsl.domainWhois({ domain: 'example.com' });
-console.log(whois);
-
-// Exchange rates
-const rates = await client.taiChinhAndTyGia.exchangeRates({ base: 'USD' });
-console.log(rates);
-```
-
-## Environment Variables
-
-| Variable | Description |
-|----------|-------------|
-| `HITECHCLOUD_TOOLS_API_KEY` | Your Tools API key |
-| `HITECHCLOUD_TOOLS_BASE_URL` | Custom base URL |
-
-## More Examples
-
-See [`examples/nodejs/`](../../examples/nodejs/) for complete examples.
+Path parameters are positional arguments; query (GET) or body (POST) parameters go last. Every method: [api-reference.md](../api-reference.md).

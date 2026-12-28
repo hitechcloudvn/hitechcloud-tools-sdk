@@ -1,4 +1,4 @@
-# Hướng dẫn SDK Go
+# Hướng dẫn Go
 
 > [English](go.md) | **Tiếng Việt**
 
@@ -6,49 +6,43 @@
 
 ## Cài đặt
 
-```bash
-go get github.com/hitechcloudvn/hitechcloud-tools-sdk/sdk/go
-```
+`go get github.com/hitechcloudvn/hitechcloud-tools-sdk/sdk/go/v2@v2.0.0` (package `hitechcloudtools`)
 
-## Khởi tạo
+## Sử dụng
 
 ```go
+// Basic usage example for HiTechCloud Tools Go SDK / Ví dụ sử dụng cơ bản với HiTechCloud Tools Go SDK
+//
+// Set your API key: / Đặt API key của bạn:
+//
+//	export HITECHCLOUD_TOOLS_API_KEY=your-api-key
 package main
 
 import (
-    "github.com/hitechcloudvn/hitechcloud-tools-sdk/sdk/go"
+	"fmt"
+	"log"
+	"os"
+
+	"github.com/hitechcloudvn/hitechcloud-tools-sdk/sdk/go/v2/hitechcloudtools"
 )
 
 func main() {
-    client := hitechcloudtools.NewClient("your-api-key")
+	client := hitechcloudtools.NewClient(os.Getenv("HITECHCLOUD_TOOLS_API_KEY"))
+
+	// GeoIP lookup: GET /api/geoip/lookup/{ip} / Tra cứu GeoIP
+	result, err := client.MangAndHaTang.GeoipLookupByIp("8.8.8.8", nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(result)
+
+	// Domain WHOIS: GET /api/domain/whois/{domain} / WHOIS tên miền
+	whois, err := client.TenMienAndSsl.DomainWhoisByDomain("hitechcloud.vn", nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(whois)
 }
 ```
 
-## Sử dụng cơ bản
-
-```go
-// GeoIP lookup
-result, err := client.MangAndHaTang.GeoipLookup("8.8.8.8")
-if err != nil {
-    log.Fatal(err)
-}
-fmt.Println(result)
-
-// Domain WHOIS
-whois, err := client.TenMienAndSsl.DomainWhois("example.com")
-if err != nil {
-    log.Fatal(err)
-}
-fmt.Println(whois)
-```
-
-## Biến môi trường
-
-| Biến | Mô tả |
-|----------|-------------|
-| `HITECHCLOUD_TOOLS_API_KEY` | API key Tools của bạn |
-| `HITECHCLOUD_TOOLS_BASE_URL` | Base URL tùy chỉnh |
-
-## Thêm ví dụ
-
-Xem [`examples/go/`](../../examples/go/) để có ví dụ đầy đủ.
+Tham số đường dẫn là đối số theo thứ tự; tham số truy vấn (GET) hoặc thân yêu cầu (POST) đặt cuối. Toàn bộ phương thức: [api-reference.vi.md](../api-reference.vi.md).

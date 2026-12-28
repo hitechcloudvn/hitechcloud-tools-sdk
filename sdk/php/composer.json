@@ -1,6 +1,6 @@
 {
   "name": "hitechcloud/tools-sdk",
-  "description": "Official PHP SDK for HiTechCloud Tools API (455 endpoints)",
+  "description": "Official PHP SDK for HiTechCloud Tools API (482 endpoints)",
   "type": "library",
   "license": "MIT",
   "autoload": {

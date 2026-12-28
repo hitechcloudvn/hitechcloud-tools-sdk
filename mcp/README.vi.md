@@ -22,9 +22,9 @@ node server.js
 | `geoip_batch` | Tra cứu IP hàng loạt |
 | `domain_whois` | Tra cứu WHOIS tên miền |
 | `ssl_check` | Kiểm tra chứng chỉ SSL |
-| `exchange_rates` | Lấy tỷ giá |
+| `exchange_rates` | Tỷ giá ngân hàng (`GET /api/fx/rates`, `date` tuỳ chọn) |
 | `vietnam_provinces` | Liệt kê tỉnh thành Việt Nam |
-| `hash_generate` | Tạo hash |
+| `hash_generate` | Băm chuỗi (`GET /api/tools/crypto/hash`, `algo`, `text`) |
 | `base64_encode` | Mã hóa base64 |
 | `regex_test` | Kiểm tra biểu thức regex |
 

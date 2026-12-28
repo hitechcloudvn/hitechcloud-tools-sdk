@@ -22,9 +22,9 @@ node server.js
 | `geoip_batch` | Batch IP lookup |
 | `domain_whois` | Domain WHOIS lookup |
 | `ssl_check` | SSL certificate check |
-| `exchange_rates` | Get exchange rates |
+| `exchange_rates` | Bank exchange rates (`GET /api/fx/rates`, optional `date`) |
 | `vietnam_provinces` | List Vietnamese provinces |
-| `hash_generate` | Generate hash |
+| `hash_generate` | Hash a string (`GET /api/tools/crypto/hash`, `algo`, `text`) |
 | `base64_encode` | Base64 encode |
 | `regex_test` | Test regex pattern |
 

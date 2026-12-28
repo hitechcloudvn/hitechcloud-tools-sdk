@@ -1,46 +1,35 @@
-# Java SDK Guide
+# Java guide
 
 > **English** | [Tiếng Việt](java.vi.md)
 
 ---
 
-## Installation
+## Install
+
+GitHub Packages `vn.hitechcloud:hitechcloud-tools-sdk:2.0.0` (needs a GitHub token), or `mvn install` in `sdk/java` of the release source
+
+## Usage
 
 ```java
-<dependency>
-    <groupId>vn.hitechcloud</groupId>
-    <artifactId>tools-sdk</artifactId>
-    <version>1.0.0</version>
-</dependency>
+/*
+ * Basic usage example for HiTechCloud Tools Java SDK / Ví dụ sử dụng cơ bản với HiTechCloud Tools Java SDK
+ *
+ * Set your API key: / Đặt API key của bạn:
+ *   export HITECHCLOUD_TOOLS_API_KEY=your-api-key
+ */
+import vn.hitechcloud.tools.HiTechCloudToolsClient;
+
+public class BasicUsage {
+    public static void main(String[] args) throws Exception {
+        HiTechCloudToolsClient client = new HiTechCloudToolsClient(System.getenv("HITECHCLOUD_TOOLS_API_KEY"));
+
+        // GeoIP lookup: GET /api/geoip/lookup/{ip} / Tra cứu GeoIP
+        System.out.println(client.mangAndHaTang.geoipLookupByIp("8.8.8.8", null));
+
+        // Domain WHOIS: GET /api/domain/whois/{domain} / WHOIS tên miền
+        System.out.println(client.tenMienAndSsl.domainWhoisByDomain("hitechcloud.vn", null));
+    }
+}
 ```
 
-## Initialization
-
-```java
-import vn.hitechcloud.tools.HiTechCloudTools;
-
-HiTechCloudTools client = new HiTechCloudTools("your-api-key");
-```
-
-## Basic Usage
-
-```java
-// GeoIP lookup
-var result = client.mangAndHaTang().geoipLookup("8.8.8.8");
-System.out.println(result);
-
-// Domain WHOIS
-var whois = client.tenMienAndSsl().domainWhois("example.com");
-System.out.println(whois);
-```
-
-## Environment Variables
-
-| Variable | Description |
-|----------|-------------|
-| `HITECHCLOUD_TOOLS_API_KEY` | Your Tools API key |
-| `HITECHCLOUD_TOOLS_BASE_URL` | Custom base URL |
-
-## More Examples
-
-See [`examples/java/`](../../examples/java/) for complete examples.
+Path parameters are positional arguments; query (GET) or body (POST) parameters go last. Every method: [api-reference.md](../api-reference.md).

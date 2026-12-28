@@ -1,0 +1,37 @@
+name: Routes
+
+# Keeps the SDK in line with the live route list of https://api-tools.hitechcloud.vn.
+# The API is rate-limited per IP: one request at a time, a pause between requests,
+# and the probe stops at the first 429.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: routes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  routes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generated code matches tools/routes.json
+        run: python3 tools/generate.py && git diff --exit-code
+      - name: Snapshot still matches the live route list (one request)
+        run: python3 tools/fetch_routes.py --check
+      - name: Probe a sample of GET routes (401 = route exists, 404 = wrong route)
+        run: |
+          sleep 2
+          python3 tools/probe_routes.py --sample 12 --delay 1.5

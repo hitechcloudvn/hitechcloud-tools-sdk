@@ -51,10 +51,10 @@ const TOOLS = [
     },
     {
         name: 'exchange_rates',
-        description: 'Get current exchange rates',
+        description: 'Bank exchange rate table (VND) for a day; latest table when date is omitted',
         inputSchema: {
             type: 'object',
-            properties: { base: { type: 'string', description: 'Base currency' } }
+            properties: { date: { type: 'string', description: 'Listing date YYYY-MM-DD (optional)' } }
         }
     },
     {
@@ -64,30 +64,36 @@ const TOOLS = [
     },
     {
         name: 'hash_generate',
-        description: 'Generate hash of input string',
+        description: 'Hash a string with md5, sha1, sha256 or sha512',
         inputSchema: {
             type: 'object',
             properties: {
-                algorithm: { type: 'string', description: 'Hash algorithm (md5, sha1, sha256)' },
-                input: { type: 'string', description: 'Input string' }
+                algo: { type: 'string', description: 'Hash algorithm (md5, sha1, sha256, sha512)' },
+                text: { type: 'string', description: 'Input string' }
             },
-            required: ['algorithm', 'input']
+            required: ['algo', 'text']
         }
     }
 ];
 
+// Routes from openapi.json (live list: GET /api/v1/portal/docs).
+const enc = encodeURIComponent;
+const qs = (params) => {
+    const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== '')).toString();
+    return q ? `?${q}` : '';
+};
 const HANDLERS = {
-    geoip_lookup: (args) => apiCall('GET', `/api/geoip/lookup?ip=${args.ip}`),
-    domain_whois: (args) => apiCall('GET', `/api/tools/domain/whois?domain=${args.domain}`),
-    ssl_check: (args) => apiCall('GET', `/api/tools/ssl/check?domain=${args.domain}`),
-    exchange_rates: (args) => apiCall('GET', `/api/finance/exchange-rates?base=${args.base || 'USD'}`),
-    vietnam_provinces: () => apiCall('GET', '/api/vietnam/provinces'),
-    hash_generate: (args) => apiCall('POST', '/api/tools/hash', args),
+    geoip_lookup: (args) => apiCall('GET', `/api/geoip/lookup/${enc(args.ip)}`),
+    domain_whois: (args) => apiCall('GET', `/api/domain/whois/${enc(args.domain)}`),
+    ssl_check: (args) => apiCall('POST', `/api/tools/ssl/check${qs({ domain: args.domain })}`, { domain: args.domain }),
+    exchange_rates: (args) => apiCall('GET', `/api/fx/rates${qs({ date: args.date })}`),
+    vietnam_provinces: () => apiCall('GET', '/api/vn/provinces'),
+    hash_generate: (args) => apiCall('GET', `/api/tools/crypto/hash${qs({ algo: args.algo, text: args.text })}`),
 };
 
 async function main() {
     const server = new Server(
-        { name: 'hitechcloud-tools', version: '1.0.0' },
+        { name: 'hitechcloud-tools', version: '2.0.0' },
         { capabilities: { tools: {} } }
     );
 

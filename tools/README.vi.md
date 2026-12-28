@@ -4,16 +4,13 @@
 
 ---
 
-## Các tập lệnh
-
-- `validate_spec.py` — Kiểm tra đặc tả OpenAPI
-- `check_endpoints.py` — Xác minh tất cả endpoint đã được triển khai
-- `run_tests.sh` — Chạy kiểm thử cho tất cả SDK ngôn ngữ
-
-## Cách dùng
+| Script | Mục đích |
+|---|---|
+| `fetch_routes.py` | Làm mới `routes.json` từ `GET https://api-tools.hitechcloud.vn/api/v1/portal/docs` (một request); `--check` chỉ so sánh |
+| `generate.py` | Sinh `openapi.json`, `docs/api-reference*.md` và resource Python, Node.js, PHP, Go, Ruby, Java, C# từ `routes.json` |
+| `probe_routes.py` | Thăm dò vài route GET không kèm khoá (401 = có, 404 = sai); nghỉ 1,5 s giữa request, dừng khi gặp 429 |
 
 ```bash
-python3 tools/validate_spec.py
-python3 tools/check_endpoints.py
-bash tools/run_tests.sh
+python3 tools/fetch_routes.py && python3 tools/generate.py
+python3 tools/probe_routes.py --sample 12
 ```

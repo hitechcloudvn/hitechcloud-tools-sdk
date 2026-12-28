@@ -3,6 +3,7 @@
 require 'net/http'
 require 'json'
 require 'uri'
+require_relative 'path'
 
 Dir[File.join(__dir__, 'resources', '*.rb')].sort.each { |file| require file }
 

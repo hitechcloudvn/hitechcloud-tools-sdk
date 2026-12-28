@@ -1,22 +1,23 @@
 #!/usr/bin/env node
 /**
- * Basic usage example for HiTechCloud Tools Nodejs SDK / Ví dụ sử dụng cơ bản với HiTechCloud Tools Nodejs SDK
+ * Basic usage example for HiTechCloud Tools Node.js SDK / Ví dụ sử dụng cơ bản với HiTechCloud Tools Node.js SDK
  *
  * Set your API key: / Đặt API key của bạn:
  *   export HITECHCLOUD_TOOLS_API_KEY=your-api-key
  */
-const HiTechCloudTools = require('@hitechcloud/tools-sdk');
+const { HiTechCloudTools } = require('@hitechcloudvn/hitechcloud-tools-sdk');
 
-const client = new HiTechCloudTools({ apiKey: 'your-api-key' });
+async function main() {
+  const client = new HiTechCloudTools({ apiKey: process.env.HITECHCLOUD_TOOLS_API_KEY });
 
-// GeoIP lookup / Tra cứu GeoIP
-const result = await client.mangAndHaTang.geoipLookup({ ip: '8.8.8.8' });
-console.log(result);
+  // GeoIP lookup: GET /api/geoip/lookup/{ip} / Tra cứu GeoIP
+  console.log(await client.mang_and_ha_tang.geoipLookupByIp('8.8.8.8'));
 
-// Domain WHOIS / WHOIS tên miền
-const whois = await client.tenMienAndSsl.domainWhois({ domain: 'example.com' });
-console.log(whois);
+  // Domain WHOIS: GET /api/domain/whois/{domain} / WHOIS tên miền
+  console.log(await client.ten_mien_and_ssl.domainWhoisByDomain('hitechcloud.vn'));
 
-// Exchange rates / Tỷ giá
-const rates = await client.taiChinhAndTyGia.exchangeRates({ base: 'USD' });
-console.log(rates);
+  // Bank exchange rates: GET /api/fx/rates / Tỷ giá ngân hàng
+  console.log(await client.tai_chinh_and_ty_gia.fxRates());
+}
+
+main().catch((err) => { console.error(err); process.exit(1); });

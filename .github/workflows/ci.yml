@@ -103,4 +103,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install openapi-spec-validator && python -c "import json; json.load(open('openapi.json')); print('OpenAPI spec valid')"
+      - run: pip install openapi-spec-validator && python -c "import json; from openapi_spec_validator import validate; s = json.load(open('openapi.json')); validate(s); assert s['paths'], 'openapi.json has no paths'; print('OpenAPI spec valid:', len(s['paths']), 'paths')"

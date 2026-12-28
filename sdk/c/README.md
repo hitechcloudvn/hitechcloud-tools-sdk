@@ -4,6 +4,8 @@
 
 ---
 
+> **Not maintained, paths are wrong.** The endpoint paths in this stub were derived from names (for example `/api/banks/2` instead of `/api/banks/{code}`) and most of them return 404. Use the Python, Node.js, PHP, Go, Ruby, Java or C# SDK, or call the HTTP API from [`openapi.json`](../../openapi.json).
+
 > **Status:** Planned — contributions welcome!
 
 ## Requirements

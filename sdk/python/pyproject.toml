@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hitechcloud-tools-sdk"
-version = "1.0.0"
-description = "Official Python SDK for HiTechCloud Tools API (455 endpoints)"
+version = "2.0.0"
+description = "Official Python SDK for HiTechCloud Tools API (482 endpoints)"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"

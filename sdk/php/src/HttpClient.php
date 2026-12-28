@@ -12,7 +12,7 @@ class HttpClient
     public function __construct(string $baseUrl = 'https://api-tools.hitechcloud.vn', ?string $apiKey = null, int $timeout = 30, int $maxRetries = 3)
     {
         $this->maxRetries = $maxRetries;
-        $headers = ['Accept' => 'application/json', 'User-Agent' => 'HiTechCloud-Tools-PHP-SDK/1.0.0'];
+        $headers = ['Accept' => 'application/json', 'User-Agent' => 'HiTechCloud-Tools-PHP-SDK/2.0.0'];
         if ($apiKey) $headers['X-API-Key'] = $apiKey;
         $this->client = new Client(['base_uri' => rtrim($baseUrl, '/'), 'timeout' => $timeout, 'headers' => $headers]);
     }

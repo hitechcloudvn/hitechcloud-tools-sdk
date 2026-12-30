@@ -26,6 +26,11 @@ SAMPLES = {
     "cityId": "1", "wardId": "1", "level": "1", "mst": "0100109106", "taxCode": "0100109106", "hash": "abc",
     "cve": "CVE-2021-44228", "lei": "5493001KJTIIGC8Y1R12", "duns": "150483782", "fingerprint": "abc",
 }
+# routes whose parameter has another format than the shared placeholder above
+PATH_SAMPLES = {
+    # the server only matches a record id in UUID form
+    "/api/licence/form-contracts/records/{id}": {"id": "00000000-0000-4000-8000-000000000000"},
+}
 
 
 def status(url: str) -> int:
@@ -57,7 +62,8 @@ def main() -> int:
     for i, path in enumerate(sample):
         if i:
             time.sleep(a.delay)
-        url = base + re.sub(r"\{([^}]+)\}", lambda m: SAMPLES.get(m.group(1), m.group(1)), path)
+        values = {**SAMPLES, **PATH_SAMPLES.get(path, {})}
+        url = base + re.sub(r"\{([^}]+)\}", lambda m, v=values: v.get(m.group(1), m.group(1)), path)
         code = status(url)
         print(f"{code} GET {path}")
         if code == 429:

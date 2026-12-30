@@ -1,16 +1,24 @@
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Tools SDK: 482 lookup and conversion endpoints of the HiTechCloud Tools API in seven languages"></p>
+
 # HiTechCloud Tools SDK
 
-> **English** | [Tiếng Việt](README.vi.md)
+**English** · [Tiếng Việt](README.vi.md)
 
----
+One client for the public HiTechCloud Tools API: domain and IP lookups, SSL and DNS checks, exchange rates, the lunar calendar, Vietnamese company, address and legal data, QR codes and more. The code is generated from the live route list, so method names and paths match the server. You need an API key from [tools.hitechcloud.vn](https://tools.hitechcloud.vn).
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-tools-sdk-en.pptx), [PDF](docs/presentation/hitechcloud-tools-sdk-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What you can look up: Network and domains; Business and tax; Vietnam data; Time and calendar; Conversion; Finance and QR"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Snapshot → Generate → Check → Release"></p>
+
+## Install
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-tools-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-tools-sdk/actions/workflows/ci.yml)
 [![Routes](https://github.com/hitechcloudvn/hitechcloud-tools-sdk/actions/workflows/routes.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-tools-sdk/actions/workflows/routes.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
-Official multi-language SDK for the HiTechCloud Tools API (`https://api-tools.hitechcloud.vn`): **482 endpoints** in **15 groups**, generated from the live route list (`GET https://api-tools.hitechcloud.vn/api/v1/portal/docs`).
-
-## Install
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Packages are not on the public registries (npm, PyPI, Packagist, RubyGems, Maven Central, NuGet) yet. Install from the GitHub Release or the git tag:
 
@@ -102,6 +110,22 @@ Missing key: `401`. Over the limit: `429` with `Retry-After`.
 
 `openapi.json` declares path parameters only; the full query/body parameters are served at `GET /api/v1/portal/docs/openapi` (API key required) and per endpoint at `GET /api/v1/portal/docs/endpoints/{slug}`.
 
+## Documentation
+
+- [Getting started](docs/getting-started.md)
+- [Authentication](docs/authentication.md)
+- [API reference](docs/api-reference.md)
+- [Error handling](docs/error-handling.md)
+- [OpenAPI specification](openapi.json)
+
+## MCP server
+
+[`mcp/`](mcp/README.md) holds a Node.js server that gives an AI assistant a small set of tools for this API. It runs on your machine with your own credentials.
+
 ## License
 
-MIT © HiTechCloud Vietnam
+MIT, see [LICENSE](LICENSE). © HiTechCloud Vietnam
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)

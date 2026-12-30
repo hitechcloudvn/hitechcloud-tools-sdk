@@ -1,16 +1,24 @@
-# HiTechCloud Tools SDK
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="SDK HiTechCloud Tools: 482 endpoint tra cứu và chuyển đổi của HiTechCloud Tools API trong bảy ngôn ngữ"></p>
 
-> [English](README.md) | **Tiếng Việt**
+# SDK HiTechCloud Tools
 
----
+[English](README.md) · **Tiếng Việt**
+
+Một client cho HiTechCloud Tools API: tra tên miền và IP, kiểm SSL và DNS, tỷ giá, âm lịch, dữ liệu doanh nghiệp, địa chỉ, pháp luật Việt Nam, mã QR và nhiều công cụ khác. Mã được sinh từ danh sách route đang chạy nên tên hàm và đường dẫn khớp với máy chủ. Bạn cần khoá API tạo tại [tools.hitechcloud.vn](https://tools.hitechcloud.vn).
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-tools-sdk-vi.pptx), [PDF](docs/presentation/hitechcloud-tools-sdk-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Tra cứu được những gì: Mạng và tên miền; Doanh nghiệp và thuế; Dữ liệu Việt Nam; Thời gian và lịch; Chuyển đổi; Tài chính và QR"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Chụp danh sách → Sinh mã → Đối chiếu → Phát hành"></p>
+
+## Cài đặt
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-tools-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-tools-sdk/actions/workflows/ci.yml)
 [![Routes](https://github.com/hitechcloudvn/hitechcloud-tools-sdk/actions/workflows/routes.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-tools-sdk/actions/workflows/routes.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
-SDK đa ngôn ngữ chính thức cho HiTechCloud Tools API (`https://api-tools.hitechcloud.vn`): **482 endpoint** trong **15 nhóm**, sinh từ danh sách route thật (`GET https://api-tools.hitechcloud.vn/api/v1/portal/docs`).
-
-## Cài đặt
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Các gói chưa có trên registry công khai (npm, PyPI, Packagist, RubyGems, Maven Central, NuGet). Cài từ GitHub Release hoặc git tag:
 
@@ -102,6 +110,22 @@ Thiếu khoá: `401`. Vượt hạn mức: `429` kèm `Retry-After`.
 
 `openapi.json` chỉ khai báo tham số đường dẫn; tham số truy vấn/thân yêu cầu đầy đủ có ở `GET /api/v1/portal/docs/openapi` (cần khoá API) và trang mô tả từng endpoint `GET /api/v1/portal/docs/endpoints/{slug}`.
 
+## Tài liệu
+
+- [Bắt đầu nhanh](docs/getting-started.vi.md)
+- [Xác thực](docs/authentication.vi.md)
+- [Tham chiếu API](docs/api-reference.vi.md)
+- [Xử lý lỗi](docs/error-handling.vi.md)
+- [Đặc tả OpenAPI](openapi.json)
+
+## Máy chủ MCP
+
+[`mcp/`](mcp/README.vi.md) là máy chủ Node.js cung cấp cho trợ lý AI một số công cụ gọi API này. Máy chủ chạy trên máy bạn, bằng thông tin xác thực của bạn.
+
 ## Giấy phép
 
-MIT © HiTechCloud Vietnam
+MIT, xem [LICENSE](LICENSE). © HiTechCloud Vietnam
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.vi.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.vi.md)

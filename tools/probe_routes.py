@@ -63,7 +63,7 @@ def main() -> int:
         if i:
             time.sleep(a.delay)
         values = {**SAMPLES, **PATH_SAMPLES.get(path, {})}
-        url = base + re.sub(r"\{([^}]+)\}", lambda m: values.get(m.group(1), m.group(1)), path)
+        url = base + re.sub(r"\{([^}]+)\}", lambda m, v=values: v.get(m.group(1), m.group(1)), path)
         code = status(url)
         print(f"{code} GET {path}")
         if code == 429:
